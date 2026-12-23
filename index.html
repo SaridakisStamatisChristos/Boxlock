@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b9cac2">
+<meta name="description" content="A name becomes a wooden puzzle box with sliding boards and hidden catches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2316302b'/%3E%3Cpath d='M7 9h12v8h6v6H13v-8H7z' fill='%23e6d9b8'/%3E%3Ccircle cx='10' cy='12' r='2.4' fill='%23b98a3c'/%3E%3C/svg%3E">
+<title>Boxlock</title>
+<meta name="claude:search" content="Boxlock turns any name into a 3D wooden puzzle box in the style of Hakone marquetry. Slide its six boards past hidden catches to free the lid, ask for hints, look inside at the brass pins and grooves, or watch it open. Each box comes with a proof of the fewest moves. A sliding puzzle game, also called a secret box or himitsu-bako.">
+</head>
+<body>
+<main>
+  <form id="maker" autocomplete="off">
+    <h1>Boxlock</h1>
+    <label class="name"><span>Whose box?</span>
+      <input id="name" name="name" type="text" maxlength="60" spellcheck="false" enterkeyhint="go" required>
+    </label>
+    <button type="submit" class="main">Make box</button>
+    <fieldset id="levels"><legend>How hard</legend></fieldset>
+  </form>
+
+  <section id="stage" aria-label="The box">
+    <canvas id="box" aria-hidden="true"></canvas>
+    <p class="no-3d">This browser cannot draw the box in 3D. The board sliders still work.</p>
+    <p id="tally"></p>
+    <p id="status" role="status"></p>
+    <div class="tools">
+      <button type="button" id="undo" disabled>Undo</button>
+      <button type="button" id="reset" disabled>Close box</button>
+      <button type="button" id="hint">Hint</button>
+      <button type="button" id="inside" aria-pressed="false">See inside</button>
+      <button type="button" id="auto">Open it for me</button>
+    </div>
+  </section>
+
+  <div class="notes">
+    <section>
+      <h2>Boards</h2>
+      <p>Drag a board on the box, or use these. Pausing mid-slide costs nothing: a move ends when you touch another board.</p>
+      <div id="boards"></div>
+    </section>
+    <section>
+      <h2>Proof</h2>
+      <p id="proof-text"></p>
+      <dl id="facts"></dl>
+      <div class="row">
+        <button type="button" id="download">Download proof</button>
+        <button type="button" id="share">Copy link</button>
+        <button type="button" id="sound" aria-pressed="true">Sound on</button>
+      </div>
+    </section>
+    <details>
+      <summary>Hidden catches</summary>
+      <p>Each brass pin belongs to one board and rides in a groove cut into its neighbour. The groove lets through only some pairs of notches.</p>
+      <ul id="catches"></ul>
+    </details>
+  </div>
+</main>
+<script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>
