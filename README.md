@@ -2,6 +2,8 @@
 
 Type a name and get a wooden puzzle box: six sliding boards, up to twelve hidden catches, and a proof of the fewest moves that open it.
 
+**[Play it here](https://saridakisstamatischristos.github.io/Boxlock/)**
+
 ![Grace Hopper's box, open, with its lid lifted off and a spinning top inside](docs/open.jpg)
 
 The same name always makes the same box, on any machine. Each box comes in four levels:
@@ -53,6 +55,8 @@ npm run check    # types, unit tests, build, browser tests
 ```
 
 Unit tests need `python3`. Browser tests need Chrome; set `CHROME` if it is somewhere unusual.
+
+Every push to `main` runs the same checks and, if they pass, publishes the page.
 
 ## Layout
 

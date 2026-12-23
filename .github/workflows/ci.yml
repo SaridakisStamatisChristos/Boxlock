@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,7 +21,23 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      # The page that was tested is the page that gets published.
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: boxlock-page
-          path: dist/index.html
+          path: dist
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
